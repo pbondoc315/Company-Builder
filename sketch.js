@@ -9,8 +9,8 @@ const STARTING_ADAM_INCOME = 5; // only after upgrading ADAM once
 const ADAM_STARTING_COST = 25;
 const ADAM_COST_INCREASE = 5;
 const ADAM_INCOME_INTERVAL_SECONDS = 5;
-const WARNING_FLAG_LEVEL = 15;
-const FAIL_FLAG_LEVEL = 30;
+const WARNING_FLAG_LEVEL = 10;
+const FAIL_FLAG_LEVEL = 20;
 
 const UPGRADE_DEF = [
   {
@@ -189,7 +189,7 @@ function draw() {
       drawSuccessOverlay();
     } else if (takeoverWarning && millis() - takeoverWarningStartTime < TAKEOVER_WARNING_DURATION) {
       drawTakeoverWarning();
-    } else if (adamWarning && millis() - takeoverWarningStartTime < TAKEOVER_WARNING_DURATION) {
+    } else if (adamWarning && millis() - adamWarningStartTime < TAKEOVER_WARNING_DURATION) {
       drawADAMWarning();
     }
   }
@@ -745,7 +745,7 @@ function tutorialTarget() {
       return { x: 815, y: 242, w: 132, h: 32 };
 
     case "humanityIntro":
-      return { x: 895, y: 72, w: 70, h: 34 };
+      return { x: 690, y: 615, w: 100, h: 40 };
 
     case "humanity":
       return { x: 725, y: 40, w: 200, h: 50 };
@@ -756,7 +756,6 @@ function tutorialTarget() {
 }
 
 function drawTutorialOverlay() {
-  // hides dialogue and keeps 
   if (tutorialStage === "earnHR" || tutorialStage === "waitForADAM") {
     return;
   }
@@ -803,6 +802,7 @@ function drawTutorialOverlay() {
     "intro2",
     "intro3",
     "buyADAM2",
+    "humanityIntro",
     "humanity",
     "humanity2"
   ].includes(tutorialStage);
@@ -952,6 +952,14 @@ function handleTutorialClick() {
     return true;
   }
 
+  if (tutorialStage === "humanityIntro") {
+    if (inside(mouseX, mouseY, 690, 615, 100, 40)) {
+      showUpgradeMenu = false;
+      tutorialStage = "humanity";
+    }
+    return true;
+  }
+  
   if (tutorialStage === "humanity") {
     if (inside(mouseX, mouseY, 690, 615, 100, 40)) {
       tutorialStage = "humanity2";
@@ -1139,7 +1147,7 @@ function checkTakeoverState() {
   adamWarning = 
     totalLevels >= WARNING_FLAG_LEVEL
     && totalLevels < FAIL_FLAG_LEVEL
-    && hrLead > 0
+    && hrLead > 0;
 
   //Used GitHub Copilot to understand, study,and adapt the failure state code to create the success state 
   if (totalLevels >= WARNING_FLAG_LEVEL) {
