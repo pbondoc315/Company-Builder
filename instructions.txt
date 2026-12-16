@@ -1,0 +1,5 @@
+Hello! To access this game, please install a local server on your computer using Python.
+
+-Navigate to your Downloads/Wherever the file is located in terminal, and then install a local server on your computer.
+
+-then type http://localhost:8000 into your browser to play!
